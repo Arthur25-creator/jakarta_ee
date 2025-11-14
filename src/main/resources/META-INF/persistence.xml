@@ -1,0 +1,18 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.1">
+    <persistence-unit name="EmployeePU" transaction-type="JTA">
+        <jta-data-source>jdbc/EmployeeDS</jta-data-source>
+        <class>com.example.model.Employee</class>
+        <properties>
+        	<property name="jakarta.persistence.schema-generation.create-source" value="metadata"/>
+            <!-- EclipseLink schema generation -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+            
+            <!-- Logging level -->
+            <property name="eclipselink.logging.level" value="FINE"/>
+            
+            <!-- Explicitly H2 database -->
+            <property name="eclipselink.target-database" value="org.eclipse.persistence.platform.database.H2Platform"/>
+            
+        </properties>
+    </persistence-unit>
+</persistence>
